@@ -6,6 +6,12 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-15
+
+### Changed
+
+- Cursor is shown as Grok Build, its new name (the `cursor` model id is unchanged), with its rationale and sources pointing at the Grok Build docs. The `.cursorrules` fix text now says the docs call it legacy and due to be deprecated, and the `.openhands/setup.sh` description says only OpenHands Enterprise runs it automatically, before the first turn. Kimi Code CLI's rationale now says it dispatches sub-agents only when asked, including by a multi-agent mode, and cites its changelog. Vendored from the upstream scorer; no weights or scores change.
+
 ## [0.1.13] - 2026-11-27
 
 ### Changed
@@ -173,7 +179,8 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 - LICENSE file (MIT) at the repo root.
 - `tasks/0.1.0/` version plans documenting the v0.1.0 cut.
 
-[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.13...HEAD
+[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.14...HEAD
+[0.1.14]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.13...v0.1.14
 [0.1.13]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.12...v0.1.13
 [0.1.12]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.10...v0.1.11
