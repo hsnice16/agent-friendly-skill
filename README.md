@@ -13,7 +13,7 @@ When you invoke `/agent-friendly` (or ask your agent whether the repo is agent-r
 3. Maps the overall score to a band and recommends a model **class**. It never switches the model for you.
 4. Prints the overall score, best fit, a close runner-up and the top improvements.
 
-The nine profiled agents are [Claude Code](https://agentfriendlycode.com/model/claude-code), [Cursor](https://agentfriendlycode.com/model/cursor), [Devin](https://agentfriendlycode.com/model/devin), [Codex](https://agentfriendlycode.com/model/gpt-5-codex), [Gemini CLI](https://agentfriendlycode.com/model/gemini-cli), [Kimi Code CLI](https://agentfriendlycode.com/model/kimi-cli), [Aider](https://agentfriendlycode.com/model/aider), [OpenHands](https://agentfriendlycode.com/model/openhands) and [Pi](https://agentfriendlycode.com/model/pi) — the same set [Agent Friendly Code](https://agentfriendlycode.com) ranks. Agents without a profile (Cline, Copilot, Continue, Roo Code, …) install and run it too; the recommendation depends only on the scores.
+The nine profiled agents are [Claude Code](https://agentfriendlycode.com/model/claude-code), [Grok Build (formerly Cursor)](https://agentfriendlycode.com/model/cursor), [Devin](https://agentfriendlycode.com/model/devin), [Codex](https://agentfriendlycode.com/model/gpt-5-codex), [Gemini CLI](https://agentfriendlycode.com/model/gemini-cli), [Kimi Code CLI](https://agentfriendlycode.com/model/kimi-cli), [Aider](https://agentfriendlycode.com/model/aider), [OpenHands](https://agentfriendlycode.com/model/openhands) and [Pi](https://agentfriendlycode.com/model/pi) — the same set [Agent Friendly Code](https://agentfriendlycode.com) ranks. Agents without a profile (Cline, Copilot, Continue, Roo Code, …) install and run it too; the recommendation depends only on the scores.
 
 ## Install
 
@@ -32,7 +32,7 @@ The CLI selects a git ref with `#<ref>`, not `@<ref>` — `@` filters by skill n
 ```bash
 npx skills add hsnice16/agent-friendly-skill          # main
 npx skills add hsnice16/agent-friendly-skill#v0       # latest 0.x.y release
-npx skills add hsnice16/agent-friendly-skill#v0.1.13  # one exact release
+npx skills add hsnice16/agent-friendly-skill#v0.1.14  # one exact release
 ```
 
 Branches, tags and full 40-character SHAs work; abbreviated SHAs don't.

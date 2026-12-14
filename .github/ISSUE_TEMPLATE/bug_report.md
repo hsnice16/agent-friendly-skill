@@ -16,7 +16,7 @@ _What you thought would happen._
 ## Reproduction
 
 - **Skill version**: _`hsnice16/agent-friendly-skill#v0` or `#vX.Y.Z` (the `npx skills add` ref you used)_
-- **Agent**: _Claude Code / Codex / Cursor / Cline / Copilot / Aider / OpenHands / other (specify version)_
+- **Agent**: _Claude Code / Codex / Grok Build / Cline / Copilot / Aider / OpenHands / other (specify version)_
 - **OS**: _macOS / Linux / Windows (specify version)_
 - **Node version**: _`node --version`_
 - **Repo (if shareable)**: _link_
