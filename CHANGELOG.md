@@ -6,6 +6,15 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 
 ## [Unreleased]
 
+### Changed
+
+- Each agent's score counts only the instruction files and skill folders its own docs say it reads. Codex, Kimi Code CLI and Gemini CLI no longer get credit for a CLAUDE.md. Claude Code is graded on CLAUDE.md and what it imports, and now on `.claude/skills/`. Skills in `.cursor/skills/`, `.devin/skills/`, `.gemini/skills/`, `.kimi-code/skills/`, `.openhands/skills/` or `.pi/skills/` count for the agents that load them.
+- The JSON marks a check that scores differently for an agent (`byModel`), each agent's `contributions` carry its own `pass`, and `topImprovements` gives the best-fit agent's own fix (Claude Code is pointed at CLAUDE.md and `.claude/skills/`). `SKILL.md` now explains its "Why" line from those per-agent results.
+
+### Fixed
+
+- `.aider.conf.yml` with `lint-cmd` or `test-cmd` written as a YAML block list now gets full credit, like `read:` already did.
+
 ## [0.1.14] - 2026-12-15
 
 ### Changed

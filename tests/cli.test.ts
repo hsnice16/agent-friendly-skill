@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
@@ -48,6 +48,25 @@ describe("cli", () => {
     assert.equal(typeof out.overall, "number");
     assert.ok(Array.isArray(out.topImprovements));
     assert.deepEqual(out.warnings, []);
+  });
+
+  test("scores each agent on its own instruction files", () => {
+    const dir = mkdtempSync(join(tmpdir(), "agent-friendly-skill-"));
+    try {
+      writeFileSync(join(dir, "AGENTS.md"), `# Rules\n${"Run npm test before committing. ".repeat(40)}`);
+      writeFileSync(join(dir, "CLAUDE.md"), "See AGENTS.md\n");
+      const out = JSON.parse(cli(dir).stdout);
+
+      const shared = out.signals.find((s: { id: string }) => s.id === "agents_md");
+      assert.equal(shared.pass, 1);
+      assert.equal(shared.byModel["claude-code"], 0.5);
+
+      const claude = out.modelScores.find((m: { modelId: string }) => m.modelId === "claude-code");
+      const own = claude.contributions.find((c: { signalId: string }) => c.signalId === "agents_md");
+      assert.equal(own.pass, 0.5);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   test("warns when the path has no project marker", () => {
