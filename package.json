@@ -44,12 +44,12 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.12",
-    "@types/node": "20.19.39",
-    "@vercel/ncc": "0.38.4",
-    "ignore": "7.0.5",
-    "lefthook": "2.1.6",
-    "tsx": "4.23.15",
-    "typescript": "5.9.3"
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "@vercel/ncc": "0.45.1",
+    "ignore": "7.0.18",
+    "lefthook": "2.3.3",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
   }
 }
