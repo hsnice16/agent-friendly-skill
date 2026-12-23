@@ -69,6 +69,49 @@ describe("cli", () => {
     }
   });
 
+  test("--report prints the readable report, without color when piped", () => {
+    const r = cli(".", "--report");
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /Overall {3}[\d.]+ \/ 100/);
+    assert.ok(!r.stdout.includes("\u001b"));
+  });
+
+  test("--min-score exits 3 below the threshold and still prints the result", () => {
+    const below = cli(".", "--min-score", "100");
+    assert.equal(below.status, 3);
+    assert.equal(typeof JSON.parse(below.stdout).overall, "number");
+    assert.match(below.stderr, /is below --min-score 100/);
+
+    const met = cli(".", "--summary", "--min-score=0");
+    assert.equal(met.status, 0);
+    assert.equal(met.stderr, "");
+  });
+
+  test("a bad --min-score is a usage error, not a gate that passes", () => {
+    for (const args of [["--min-score="], ["--min-score"], ["--min-score", "high"]]) {
+      const r = cli(".", ...args);
+      assert.equal(r.status, 2);
+      assert.equal(r.stdout, "");
+      assert.match(r.stderr, /--min-score needs a number/);
+    }
+  });
+
+  test("a file name cannot send escape sequences to the terminal", () => {
+    const dir = mkdtempSync(join(tmpdir(), "agent-friendly-skill-"));
+    try {
+      const name = "x\u009b2J\u001b[2J.test.ts";
+      writeFileSync(join(dir, name), "");
+      for (const flag of ["--json", "--report", "--summary"]) {
+        const r = cli(dir, flag);
+        assert.equal(r.status, 0);
+        assert.doesNotMatch((r.stdout + r.stderr).replace(/\n/g, ""), /\p{Cc}/u);
+      }
+      assert.ok(JSON.stringify(JSON.parse(cli(dir).stdout).signals).includes("\u009b2J"));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test("warns when the path has no project marker", () => {
     const dir = mkdtempSync(join(tmpdir(), "agent-friendly-skill-"));
     try {

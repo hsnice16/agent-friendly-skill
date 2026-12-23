@@ -87,3 +87,8 @@ jobs:
 
       - name: Run bundled skill
         run: node skills/agent-friendly/dist/index.js . --summary
+
+      - name: Run the packed npm package
+        run: |
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          npx --yes --package "$(ls "$RUNNER_TEMP"/agent-friendly-code-*.tgz)" agent-friendly-code . --report --min-score 1

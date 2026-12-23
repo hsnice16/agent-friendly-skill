@@ -6,6 +6,22 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-23
+
+### Added
+
+- `npx agent-friendly-code` scores a repo without installing the skill. The npm package is the same bundle the skill ships.
+- A readable report: overall score, best fit, a score per agent and the top fixes. `--report` forces it.
+- `--min-score <n>` exits with code 3 when the overall score is below `n`, for CI.
+
+### Changed
+
+- With no output flag, the CLI prints the report when stdout is a terminal. Piped or captured output is still JSON, and `SKILL.md` now passes `--json`.
+
+### Security
+
+- Control and text-direction characters in file and folder names can no longer reach the terminal: JSON escapes them (it parses to the same value), other output shows `?`.
+
 ## [0.1.15] - 2026-12-19
 
 ### Changed
@@ -190,7 +206,8 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 - LICENSE file (MIT) at the repo root.
 - `tasks/0.1.0/` version plans documenting the v0.1.0 cut.
 
-[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.15...HEAD
+[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.16...HEAD
+[0.1.16]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.15...v0.1.16
 [0.1.15]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.14...v0.1.15
 [0.1.14]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.13...v0.1.14
 [0.1.13]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.12...v0.1.13
