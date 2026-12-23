@@ -1,21 +1,45 @@
 {
-  "name": "agent-friendly-skill",
-  "version": "0.1.15",
-  "private": true,
-  "description": "Agent skill that scores the current repo for nine AI coding agents, reports the best-fit agent, and recommends a model class.",
+  "name": "agent-friendly-code",
+  "version": "0.1.16",
+  "description": "Score any local repo for nine AI coding agents (Claude Code, Codex, Gemini CLI and more) and see the top fixes. No network calls.",
   "license": "MIT",
   "author": "Himanshu Singh (https://github.com/hsnice16)",
+  "homepage": "https://agentfriendlycode.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hsnice16/agent-friendly-skill.git"
+  },
+  "bugs": "https://github.com/hsnice16/agent-friendly-skill/issues",
+  "keywords": [
+    "agents-md",
+    "ai-agents",
+    "ai-coding",
+    "aider",
+    "claude-code",
+    "cli",
+    "codex",
+    "gemini-cli",
+    "repo-score"
+  ],
+  "bin": {
+    "agent-friendly-code": "skills/agent-friendly/dist/index.js"
+  },
+  "files": [
+    "skills/agent-friendly/dist",
+    "!skills/agent-friendly/dist/index.js.map"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20.9.0"
-  },
-  "dependencies": {
-    "ignore": "7.0.5"
   },
   "scripts": {
     "build": "ncc build src/index.ts -o skills/agent-friendly/dist --source-map --license licenses.txt",
     "format": "biome check --write",
     "lint": "biome check",
     "prepare-hooks": "lefthook install",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build && git diff --exit-code --stat -- skills/agent-friendly/dist",
     "test": "node --test --import tsx tests/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
@@ -23,6 +47,7 @@
     "@biomejs/biome": "2.4.12",
     "@types/node": "20.19.39",
     "@vercel/ncc": "0.38.4",
+    "ignore": "7.0.5",
     "lefthook": "2.1.6",
     "tsx": "4.23.15",
     "typescript": "5.9.3"

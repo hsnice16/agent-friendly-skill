@@ -2,9 +2,36 @@
 
 [![Listed on skills.sh](https://img.shields.io/badge/listed_on-skills.sh-000000?style=flat-square&logo=vercel&logoColor=white)](https://www.skills.sh/hsnice16/agent-friendly-skill/agent-friendly)
 
-Agent skill that scores the repo you are in for nine AI coding agents, shows which one it is best set up for, and recommends a model class. Runs locally; no network calls.
+Scores the repo you are in for nine AI coding agents, shows which one it is best set up for, and lists the top fixes. Use it as a command or as an agent skill. Scoring runs locally; no network calls.
 
-## What it does
+## Run it once
+
+From your project root, with Node 20.9 or later:
+
+```bash
+npx agent-friendly-code
+```
+
+It prints the overall score, a score per agent and the fixes that would add the most points. Nothing is written to your repo. Pass a path to score another folder.
+
+| Option            | Effect                                                             |
+| ----------------- | ------------------------------------------------------------------ |
+| `--report`        | Readable report. The default in a terminal                         |
+| `--json`          | Every check and score. The default when the output is piped        |
+| `--summary`       | One line                                                           |
+| `--min-score <n>` | Exit with code 3 when the overall score is below `n` (0 to 100)    |
+
+Set `NO_COLOR=1` to turn color off. Exit codes: 0 scored, 2 bad arguments, 3 below `--min-score`.
+
+### In CI
+
+```yaml
+- run: npx --yes agent-friendly-code --report --min-score 70
+```
+
+Add a version (`agent-friendly-code@X.Y.Z`) to stop a scorer update from moving your score. For a comment on each PR, use [`agent-friendly-action`](https://github.com/hsnice16/agent-friendly-action).
+
+## What the skill does
 
 When you invoke `/agent-friendly` (or ask your agent whether the repo is agent-ready), the skill:
 
@@ -15,7 +42,7 @@ When you invoke `/agent-friendly` (or ask your agent whether the repo is agent-r
 
 The nine profiled agents are [Claude Code](https://agentfriendlycode.com/model/claude-code), [Grok Build (formerly Cursor)](https://agentfriendlycode.com/model/cursor), [Devin](https://agentfriendlycode.com/model/devin), [Codex](https://agentfriendlycode.com/model/gpt-5-codex), [Gemini CLI](https://agentfriendlycode.com/model/gemini-cli), [Kimi Code CLI](https://agentfriendlycode.com/model/kimi-cli), [Aider](https://agentfriendlycode.com/model/aider), [OpenHands](https://agentfriendlycode.com/model/openhands) and [Pi](https://agentfriendlycode.com/model/pi) — the same set [Agent Friendly Code](https://agentfriendlycode.com) ranks. Agents without a profile (Cline, Copilot, Continue, Roo Code, …) install and run it too; the recommendation depends only on the scores.
 
-## Install
+## Install the skill
 
 ```bash
 npx skills add hsnice16/agent-friendly-skill#v0
@@ -27,12 +54,12 @@ Then ask your agent _"is this repo agent-friendly?"_ or run `/agent-friendly`.
 
 ## Pinning a version
 
-The CLI selects a git ref with `#<ref>`, not `@<ref>` — `@` filters by skill name in multi-skill repos.
+Use `#<ref>`: after `@`, the CLI reads `v0` as a skill name.
 
 ```bash
 npx skills add hsnice16/agent-friendly-skill          # main
 npx skills add hsnice16/agent-friendly-skill#v0       # latest 0.x.y release
-npx skills add hsnice16/agent-friendly-skill#v0.1.15  # one exact release
+npx skills add hsnice16/agent-friendly-skill#v0.1.16  # one exact release
 ```
 
 Branches, tags and full 40-character SHAs work; abbreviated SHAs don't.
@@ -52,13 +79,6 @@ The skill names a class; you pick the model.
 ## Auto-score every session
 
 Agents with a session-start hook can run `node <skill-dir>/dist/index.js . --summary` to print a one-line score each session. Snippets: <https://agentfriendlycode.com/skill>.
-
-## Standalone CLI
-
-```bash
-node skills/agent-friendly/dist/index.js .            # JSON
-node skills/agent-friendly/dist/index.js . --summary  # one line
-```
 
 ## Self-contained
 

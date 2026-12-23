@@ -1,0 +1,68 @@
+name: Publish to npm
+
+on:
+  push:
+    # Three parts, so repointing the floating `v0` tag does not publish.
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: publish-npm
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Tag matches package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint, typecheck, test, build, check the bundle is committed
+        run: npm run prepublishOnly
+
+  # Separate from verify so no installed package can run with the publishing identity.
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      # The first release is published by hand, and a re-run must not fail on a version already up.
+      - name: Publish
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ "$(npm view "agent-friendly-code@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "$version is already on npm"
+          else
+            npm publish --ignore-scripts
+          fi

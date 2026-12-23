@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import { existsSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { argv, exit, stderr, stdout } from "node:process";
+import { argv, env, exit, stderr, stdout } from "node:process";
 
-import { parseArgs } from "./args";
+import { parseArgs, parseMinScore } from "./args";
 import { bestModel, formatSummary } from "./format";
+import { formatReport } from "./report";
 import { scoreRepo, topImprovements } from "./scoring/scorer";
+import { plain, safeJson } from "./terminal";
 
 const PROJECT_ROOT_MARKERS = [
   ".git",
@@ -32,21 +34,36 @@ function buildWarnings(target: string): string[] {
   ];
 }
 
-const KNOWN_FLAGS = new Set(["--summary", "--json", "--help", "-h"]);
+const KNOWN_FLAGS = new Set(["--summary", "--json", "--report", "--help", "-h"]);
+
+// Not 1: Node exits 1 on a crash, and CI should be able to tell the two apart.
+const EXIT_BELOW_MIN = 3;
+const EXIT_USAGE = 2;
 
 const USAGE = [
-  "Usage: node <skill-dir>/dist/index.js [path] [--summary] [--json]",
+  "Usage: npx agent-friendly-code [path] [options]",
+  "       node <skill-dir>/dist/index.js [path] [options]",
   "",
-  "Scores the repo at <path> (default: cwd) and prints the result.",
+  "Scores the repo at <path> (default: cwd) for nine AI coding agents.",
+  "Reads files only: no network, no writes.",
   "",
-  "  --summary   one-line human summary (for SessionStart hooks)",
-  "  --json      JSON output (the default)",
-  "  -h, --help  print this help",
+  "  --report         readable report (the default in a terminal)",
+  "  --json           JSON output (the default when piped or run by a script)",
+  "  --summary        one-line summary (for SessionStart hooks)",
+  "  --min-score <n>  exit 3 when the overall score is below <n> (0-100)",
+  "  -h, --help       print this help",
+  "",
+  "Exit codes: 0 scored, 2 bad arguments, 3 below --min-score.",
   "",
 ].join("\n");
 
+function fail(message: string): never {
+  stderr.write(`agent-friendly: ${plain(message)}\n\n${USAGE}`);
+  exit(EXIT_USAGE);
+}
+
 function main(): void {
-  const { flags, positional } = parseArgs(argv.slice(2));
+  const { flags, positional, minScore: rawMinScore } = parseArgs(argv.slice(2));
 
   if (flags.has("--help") || flags.has("-h")) {
     stdout.write(USAGE);
@@ -56,20 +73,23 @@ function main(): void {
   // A mistyped `--summary` would otherwise print JSON into a hook that expects one line.
   const unknown = [...flags].filter((f) => !KNOWN_FLAGS.has(f));
   if (unknown.length > 0) {
-    stderr.write(`agent-friendly: unknown option ${unknown.join(", ")}\n\n${USAGE}`);
-    exit(2);
+    fail(`unknown option ${unknown.join(", ")}`);
   }
 
   if (positional.length > 1) {
-    stderr.write(`agent-friendly: expected one path, got ${positional.length}\n\n${USAGE}`);
-    exit(2);
+    fail(`expected one path, got ${positional.length}`);
+  }
+
+  const minScore = rawMinScore === undefined ? undefined : parseMinScore(rawMinScore);
+  if (rawMinScore !== undefined && minScore === undefined) {
+    fail(`--min-score needs a number from 0 to 100, got "${rawMinScore}"`);
   }
 
   const target = resolve(positional[0] ?? process.cwd());
 
   if (!existsSync(target) || !statSync(target).isDirectory()) {
-    stderr.write(`agent-friendly: not a directory: ${target}\n`);
-    exit(2);
+    stderr.write(`agent-friendly: not a directory: ${plain(target)}\n`);
+    exit(EXIT_USAGE);
   }
 
   const score = scoreRepo(target);
@@ -77,16 +97,29 @@ function main(): void {
   const topModel = bestModel(score.modelScores);
   const improvements = topModel ? topImprovements(topModel.modelId, score.signals) : [];
 
-  if (flags.has("--summary")) {
-    for (const w of warnings) {
-      stderr.write(`agent-friendly: ${w}\n`);
-    }
+  const summary = flags.has("--summary");
+  const report = !summary && !flags.has("--json") && (flags.has("--report") || stdout.isTTY);
 
-    stdout.write(formatSummary(score));
-    return;
+  if (summary || report) {
+    for (const w of warnings) {
+      stderr.write(`agent-friendly: ${plain(w)}\n`);
+    }
   }
 
-  stdout.write(`${JSON.stringify({ ...score, topImprovements: improvements, warnings }, null, 2)}\n`);
+  if (summary) {
+    stdout.write(formatSummary(score));
+  } else if (report) {
+    const color = Boolean(stdout.isTTY) && !env.NO_COLOR && env.TERM !== "dumb";
+    stdout.write(formatReport(score, improvements, { target, color }));
+  } else {
+    stdout.write(`${safeJson({ ...score, topImprovements: improvements, warnings })}\n`);
+  }
+
+  if (minScore !== undefined && score.overall < minScore) {
+    stderr.write(`agent-friendly: overall score ${score.overall} is below --min-score ${minScore}\n`);
+    // Not exit(): it can cut off stdout still being written to a pipe.
+    process.exitCode = EXIT_BELOW_MIN;
+  }
 }
 
 main();

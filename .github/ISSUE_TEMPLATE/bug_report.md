@@ -15,7 +15,7 @@ _What you thought would happen._
 
 ## Reproduction
 
-- **Skill version**: _`hsnice16/agent-friendly-skill#v0` or `#vX.Y.Z` (the `npx skills add` ref you used)_
+- **Skill version**: _the `npx skills add` ref (`#v0` or `#vX.Y.Z`), or the npm version (`agent-friendly-code@X.Y.Z`)_
 - **Agent**: _Claude Code / Codex / Grok Build / Cline / Copilot / Aider / OpenHands / other (specify version)_
 - **OS**: _macOS / Linux / Windows (specify version)_
 - **Node version**: _`node --version`_
