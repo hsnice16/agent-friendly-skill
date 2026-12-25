@@ -6,6 +6,18 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-25
+
+### Fixed
+
+- Git hooks committed as a script (`.githooks/pre-commit`, `tools/pre-push`, `ui/.husky/pre-commit`) and Vite+ hooks (`.vite-hooks/`) now pass the hooks check.
+- Tests, linter, type config and manifests are found inside a monorepo's packages.
+- More license, contributing, README and linter files are recognised, and mise, asdf, Poetry and PDM files count towards the dev setup.
+- Skills grouped in subfolders count for Grok Build and Pi, a subproject's skills for Grok Build, and flat `.md` skills for Kimi Code CLI and OpenHands. `AGENTS.override.md` counts for Pi, and `.claude/AGENTS.md` for Claude Code.
+- An empty `AGENTS.md` hides CLAUDE.md from Pi, as it does when Pi runs.
+- The suggested models are current families: OpenAI shut down GPT-5, GPT-5 mini and GPT-5 nano on 2026-12-11, and Google renamed its line.
+- `SKILL.md` no longer rules out scoring another repo on disk, which a path argument does.
+
 ## [0.1.16] - 2026-12-23
 
 ### Added
@@ -206,7 +218,8 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 - LICENSE file (MIT) at the repo root.
 - `tasks/0.1.0/` version plans documenting the v0.1.0 cut.
 
-[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.16...HEAD
+[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.17...HEAD
+[0.1.17]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.16...v0.1.17
 [0.1.16]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.15...v0.1.16
 [0.1.15]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.14...v0.1.15
 [0.1.14]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.13...v0.1.14

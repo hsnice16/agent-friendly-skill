@@ -59,7 +59,7 @@ Use `#<ref>`: after `@`, the CLI reads `v0` as a skill name.
 ```bash
 npx skills add hsnice16/agent-friendly-skill          # main
 npx skills add hsnice16/agent-friendly-skill#v0       # latest 0.x.y release
-npx skills add hsnice16/agent-friendly-skill#v0.1.16  # one exact release
+npx skills add hsnice16/agent-friendly-skill#v0.1.17  # one exact release
 ```
 
 Branches, tags and full 40-character SHAs work; abbreviated SHAs don't.
@@ -68,9 +68,9 @@ Branches, tags and full 40-character SHAs work; abbreviated SHAs don't.
 
 | Band | Score      | Recommendation                                         |
 | ---- | ---------- | ------------------------------------------------------ |
-| High | ≥ 80       | Frontier (Opus, GPT-5, Gemini Pro)                     |
-| Mid  | ≥ 60, < 80 | Standard (Sonnet, GPT-5 mini, Gemini Flash)            |
-| Low  | < 60       | Small and fast (Haiku, GPT-5 nano, Gemini Flash-Lite)  |
+| High | ≥ 80       | Frontier (Fable or Opus, GPT Astra, Gemini Carbon)     |
+| Mid  | ≥ 60, < 80 | Standard (Sonnet, GPT Sol, Gemini Neon)                |
+| Low  | < 60       | Small and fast (Haiku, GPT Luna, Gemini Helium)        |
 
 A well-scaffolded repo lets a frontier model deliver; in a poorly scaffolded one its extra reasoning has little to work with, so a faster model is the better trade.
 
