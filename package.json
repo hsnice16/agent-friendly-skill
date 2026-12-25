@@ -1,6 +1,6 @@
 {
   "name": "agent-friendly-code",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Score any local repo for nine AI coding agents (Claude Code, Codex, Gemini CLI and more) and see the top fixes. No network calls.",
   "license": "MIT",
   "author": "Himanshu Singh (https://github.com/hsnice16)",
