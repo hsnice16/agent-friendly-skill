@@ -6,6 +6,13 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-29
+
+### Fixed
+
+- A repo whose folders link to one another many times no longer stalls the scorer.
+- A `.gitignore` line that isn't a valid pattern is skipped instead of failing the size check.
+
 ## [0.1.17] - 2026-12-25
 
 ### Fixed
@@ -218,7 +225,8 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 - LICENSE file (MIT) at the repo root.
 - `tasks/0.1.0/` version plans documenting the v0.1.0 cut.
 
-[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.17...HEAD
+[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.18...HEAD
+[0.1.18]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.17...v0.1.18
 [0.1.17]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.16...v0.1.17
 [0.1.16]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.15...v0.1.16
 [0.1.15]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.14...v0.1.15
