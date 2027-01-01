@@ -6,6 +6,13 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 
 ## [Unreleased]
 
+## [0.1.19] - 2027-01-01
+
+### Fixed
+
+- Claude Code's score now counts an `AGENTS.md` that `CLAUDE.md` imports mid-sentence or from `.claude/CLAUDE.md`, and resolves the import from the importing file's folder, as Claude Code does.
+- File paths are right when the score is run on a parent folder.
+
 ## [0.1.18] - 2026-12-29
 
 ### Fixed
@@ -225,7 +232,8 @@ Consumer-facing: anything that changes the score, the CLI output or how `SKILL.m
 - LICENSE file (MIT) at the repo root.
 - `tasks/0.1.0/` version plans documenting the v0.1.0 cut.
 
-[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.18...HEAD
+[Unreleased]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.19...HEAD
+[0.1.19]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.18...v0.1.19
 [0.1.18]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.17...v0.1.18
 [0.1.17]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.16...v0.1.17
 [0.1.16]: https://github.com/hsnice16/agent-friendly-skill/compare/v0.1.15...v0.1.16
